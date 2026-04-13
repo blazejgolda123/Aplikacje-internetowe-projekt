@@ -1,0 +1,1 @@
+ALTER TABLE zestawy ADD zdjęcie TEXT NOT NULL
