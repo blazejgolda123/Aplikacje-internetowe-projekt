@@ -6,4 +6,5 @@ use App\Http\Controllers\ZestawController;
 Route::get('/', function () {
     return view('welcome');
 });
-Route::get('/home', [ZestawController::class, 'home']);
+Route::get('', [ZestawController::class, 'home']);
+Route::get('{id}', [ZestawController::class, 'show']);

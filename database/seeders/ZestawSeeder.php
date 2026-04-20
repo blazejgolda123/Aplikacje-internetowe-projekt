@@ -15,9 +15,14 @@ class ZestawSeeder extends Seeder
     {
         Zestaw::insert(
         [
-        ['nazwa'=>'Siłka dla każdego', 'czas'=>'30-60min','cel'=>'budowa masy',
-        'preferencja'=>'kalistenika','equ'=>'sprzet z silowni','poziom'=>'poczatkujacy',
-        'zdjęcie'=>'public/img/kali.jpg']
+            ['nazwa'=>'Trening hybrydowy', 'czas'=>'45min','cel'=>'poprawa wydolnosci',
+            'preferencja'=>'siłownia/kalistenika','equ'=>'sprzet z silowni','poziom'=>'poczatkujacy',
+            'zdjęcie'=>'img/silo.jpg'],
+            [
+            'nazwa'=>'Zredukuj raz a dobrze', 'czas'=>'60min','cel'=>'redukcja',
+            'preferencja'=>'siłownia','equ'=>'sprzet z silowni','poziom'=>'sredniozaawansowany',
+            'zdjęcie'=>'img/redukcja.jpg'
+            ]
         ]
         );
     }
