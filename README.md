@@ -61,6 +61,7 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 composer install
 cp .env.example .env
+DB_DATABASE=C:\Users\Student\bg\Aplikacje-internetowe-projekt\database\silownia.db
 php artisan key:generate
 php artisan migrate:fresh --seed
 php artisan serve
