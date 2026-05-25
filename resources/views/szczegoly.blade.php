@@ -251,8 +251,7 @@
       </a>
 
       <div class="d-flex gap-2 align-items-center">
-        <a href="#" class="btn btn-outline-secondary">← Wróć do listy</a>
-        <button class="btn btn-outline-secondary" id="themeToggle">🌙</button>
+        <a href="/" class="btn btn-outline-secondary">← Wróć do listy</a>
       </div>
     </nav>
 
@@ -260,7 +259,7 @@
       <section class="hero-panel mb-4 mb-lg-5">
         <div class="row g-4 align-items-center">
           <div class="col-lg-8">
-            <h1 class="display-6 section-title mb-3">Kalistenika dla mocarnych</h1>
+            <h1 class="display-6 section-title mb-3">{{$zestaw->nazwa}}</h1>
             <p class="lead text-secondary mb-4">Teraz ten widok jest ustawiony poprawnie pod pojedynczą gotową jednostkę treningową, a nie plan tygodniowy. Po kliknięciu w nazwę zestawu użytkownik widzi czas trwania, poziom, wymagania, przebieg sesji i listę ćwiczeń tej jednej jednostki.</p>
             <div class="meta-list mb-4">
               <span class="meta-chip">{{$zestaw->czas}}</span>
@@ -278,13 +277,13 @@
               <div class="col-6 col-lg-12">
                 <div class="stat-box">
                   <div class="muted small mb-1">Poziom trudności</div>
-                  <div class="stat-value">8/10</div>
+                  <div class="stat-value">{{$zestaw->poziom}}</div>
                 </div>
               </div>
               <div class="col-6 col-lg-12">
                 <div class="stat-box">
                   <div class="muted small mb-1">Szacowany czas</div>
-                  <div class="stat-value">45 min</div>
+                  <div class="stat-value">{{$zestaw->czas}}</div>
                 </div>
               </div>
               <div class="col-12">
@@ -341,41 +340,6 @@
                                     <td>{{$cwiczenie->powtórzenia}}</td>
                                 </tr>
                             @endforeach
-                          {{-- <tr>
-                            <td>Rozgrzewka</td>
-                            <td>Scapula pull-ups</td>
-                            <td>2</td>
-                            <td>10</td>
-                            <td>Aktywacja łopatek</td>
-                          </tr>
-                          <tr>
-                            <td>Główne</td>
-                            <td>Podciąganie nachwytem</td>
-                            <td>5</td>
-                            <td>5-8</td>
-                            <td>Kontrolowane tempo</td>
-                          </tr>
-                          <tr>
-                            <td>Główne</td>
-                            <td>Dipy na poręczach</td>
-                            <td>4</td>
-                            <td>8-10</td>
-                            <td>Pełny zakres</td>
-                          </tr>
-                          <tr>
-                            <td>Akcesoria</td>
-                            <td>Pike push-ups</td>
-                            <td>3</td>
-                            <td>10</td>
-                            <td>Barki i stabilizacja</td>
-                          </tr>
-                          <tr>
-                            <td>Finisher</td>
-                            <td>Hollow body hold</td>
-                            <td>3</td>
-                            <td>30-40 s</td>
-                            <td>Core</td>
-                          </tr> --}}
                         </tbody>
                       </table>
                     </div>
@@ -421,38 +385,18 @@
             <div class="info-card">
               <h2 class="h4 mb-3">Najczęstsze pytania</h2>
               <div class="accordion" id="faqAccordion">
-                <div class="accordion-item">
-                  <h3 class="accordion-header">
-                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
-                      Czy to jest cały plan treningowy?
-                    </button>
-                  </h3>
-                  <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body muted">Nie, to pojedyncza gotowa jednostka treningowa. Użytkownik może ją odpalić jako jeden trening w danym dniu.</div>
-                  </div>
-                </div>
-
-                <div class="accordion-item">
-                  <h3 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
-                      Czy można skrócić trening do 30 minut?
-                    </button>
-                  </h3>
-                  <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body muted">Tak, można obciąć część akcesoriów albo skrócić przerwy w lżejszych ćwiczeniach.</div>
-                  </div>
-                </div>
-
-                <div class="accordion-item">
-                  <h3 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
-                      Jaki sprzęt jest potrzebny?
-                    </button>
-                  </h3>
-                  <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body muted">Najlepiej drążek, poręcze i trochę miejsca do pracy z masą ciała.</div>
-                  </div>
-                </div>
+                @foreach ($zestaw->pytania as $pytanie )
+                    <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                        {{$pytanie->pytanie}}
+                        </button>
+                    </h3>
+                    <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body muted">{{$pytanie->odpowiedz}}</div>
+                    </div>
+                    </div>
+                @endforeach
               </div>
             </div>
           </div>
@@ -487,28 +431,6 @@
                   <div class="fw-semibold">Poziom</div>
                   <div class="muted">Średniozaawansowany / zaawansowany</div>
                 </div>
-              </div>
-            </div>
-
-            <div class="side-card mb-4">
-              <h2 class="h5 mb-3">Co można dodać później</h2>
-              <ul class="list-group list-group-flush">
-                <li class="list-group-item px-0" style="background: transparent; color: inherit; border-color: var(--border-soft);">Timer odpoczynku między seriami</li>
-                <li class="list-group-item px-0" style="background: transparent; color: inherit; border-color: var(--border-soft);">Wideo do każdego ćwiczenia</li>
-                <li class="list-group-item px-0" style="background: transparent; color: inherit; border-color: var(--border-soft);">Przycisk „oznacz jako wykonane”</li>
-                <li class="list-group-item px-0" style="background: transparent; color: inherit; border-color: var(--border-soft);">Komentarze użytkowników</li>
-              </ul>
-            </div>
-
-            <div class="side-card">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="h5 mb-0">Akcje</h2>
-                <span class="badge text-bg-success">Gotowe</span>
-              </div>
-              <div class="d-grid gap-2">
-                <button class="btn btn-primary">Start treningu</button>
-                <button class="btn btn-outline-secondary">Dodaj do planu</button>
-                <button class="btn btn-soft">Udostępnij</button>
               </div>
             </div>
           </div>

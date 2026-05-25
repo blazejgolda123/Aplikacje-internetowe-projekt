@@ -11,26 +11,51 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('zestaws', function (Blueprint $table) {
+        Schema::create('zestawy', function (Blueprint $table) {
             $table->id();
             $table->string("nazwa");
+            $table->string("opis");
             $table->string("czas");
             $table->string("cel");
             $table->string("preferencja");
             $table->string("equ");
             $table->string("poziom");
             $table->string("zdjęcie");
+            $table->string("przeznaczenie");
             $table->timestamps();
         });
         Schema::create('cwiczenia', function (Blueprint $table) {
             $table->id();
             $table->string("nazwa");
-            $table->foreignId('zestaw_id')->constrained('zestaws')->onDelete('cascade');
+            $table->foreignId('zestaw_id')->constrained('zestawy')->onDelete('cascade');
             $table->integer("serie");
             $table->string("powtórzenia");
             $table->string("filmik");
+            $table->string("RIR");
+            $table->string("uwagi");
+            $table->string("przerwa");
+            $table->string("porady");
             $table->timestamps();
         });
+        Schema::create('rozgrzewka', function (Blueprint $table) {
+            $table->id();
+            $table->string("nazwa");
+            $table->string("partia");
+            $table->foreignId('cwiczenie_id')->constrained('cwiczenia')->onDelete('cascade');
+            $table->integer("serie");
+            $table->string("powtórzenia");
+            $table->string("filmik");
+            $table->string("uwagi");
+            $table->timestamps();
+        });
+        Schema::create('pytania', function (Blueprint $table) {
+            $table->id();
+            $table->string("pytanie");
+            $table->foreignId('zestaw_id')->constrained('zestawy')->onDelete('cascade');
+            $table->string("odpowiedz");
+            $table->timestamps();
+        });
+
     }
 
     /**
@@ -38,6 +63,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('zestaws');
+        Schema::dropIfExists('zestawy','cwiczenia','rozgrzewka');
     }
 };

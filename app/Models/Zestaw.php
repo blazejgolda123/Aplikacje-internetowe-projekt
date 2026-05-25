@@ -11,4 +11,7 @@ class Zestaw extends Model
     public function cwiczenia(): HasMany{
         return $this->hasMany(Cwiczenie::class);
     }
+    public function pytania(): HasMany{
+        return $this->hasMany(Pytania::class);
+    }
 }

@@ -435,7 +435,7 @@
                         <span class="meta-badge">{{$zestaw->poziom}}</span>
                     </div>
                     <div class="d-flex gap-2">
-                      <a href="1" class="btn btn-primary btn-sm">Szczegóły</a>
+                      <a href="{{$zestaw->id}}" class="btn btn-primary btn-sm">Szczegóły</a>
                       <a href="#" class="btn btn-outline-secondary btn-sm">Zapisz</a>
                     </div>
                   </div>
@@ -455,16 +455,16 @@
       <section class="pb-4 pb-lg-5">
         <div class="tip-card">
           <div class="row g-4 align-items-center">
-            <div class="col-lg-8">
+            <div class="col-lg-12">
               <h2 class="h4 mb-2">Jak to potem przenieść do Laravel</h2>
               <p class="text-secondary mb-0">Możesz zrobić z tego sekcję Blade, a zestawy ładować pętlą</p>
             </div>
-            <div class="col-lg-4">
+            {{-- <div class="col-lg-4">
               <div class="d-grid gap-2">
                 <button class="btn btn-primary">Przycisk CTA</button>
                 <button class="btn btn-outline-secondary">Panel administratora</button>
               </div>
-            </div>
+            </div> --}}
           </div>
         </div>
       </section>
