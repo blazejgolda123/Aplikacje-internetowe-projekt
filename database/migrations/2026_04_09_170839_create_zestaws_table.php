@@ -63,6 +63,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+<<<<<<< HEAD
         Schema::dropIfExists('zestawy','cwiczenia','rozgrzewka');
+=======
+        Schema::dropIfExists('zestawy');
+>>>>>>> 2f4ab854165161a950e869186b21bdc0f9c6c7e9
     }
 };
